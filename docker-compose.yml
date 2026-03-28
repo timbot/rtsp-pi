@@ -1,0 +1,19 @@
+services:
+  rtsp-camera:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    devices:
+      - /dev/video0:/dev/video0
+    volumes:
+      - /run/udev:/run/udev:ro
+    environment:
+      - WIDTH=1280
+      - HEIGHT=1080
+      - FRAMERATE=15
+      - RTSP_PORT=8554
+      - MOUNT_POINT=/camera
+      - BITRATE=2000000
+      - ENCODER=v4l2h264enc
+      - CAMERA_SOURCE=libcamerasrc
