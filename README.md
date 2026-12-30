@@ -58,6 +58,23 @@ All settings are controlled via environment variables. Edit `deploy.sh` or `dock
 | `BITRATE` | `2000000` | Encoder bitrate in bps (used by `x264enc` only) |
 | `ENCODER` | `v4l2h264enc` | Encoder element (`v4l2h264enc` for Pi 4 HW, `x264enc` for SW fallback) |
 | `CAMERA_SOURCE` | `libcamerasrc` | Camera source (`libcamerasrc`, `/dev/video0`, or a custom GStreamer element) |
+| `HDR` | *(unset)* | Set to `1`/`true` or `0`/`false` to toggle sensor hardware HDR (`wide_dynamic_range` via `v4l2-ctl`, e.g. Sony IMX708) before opening the camera |
+| `AE_EXPOSURE_MODE` | *(unset)* | `libcamerasrc` exposure profile (`normal`, `short`, `long`) |
+| `AE_METERING_MODE` | *(unset)* | `libcamerasrc` metering mode (`centre-weighted`, `spot`, `matrix`) |
+| `AE_CONSTRAINT_MODE` | *(unset)* | `libcamerasrc` AE constraint mode (`normal`, `highlight`) |
+| `EXPOSURE_VALUE` | *(unset)* | EV compensation float (e.g. `0.5` for backlit rooms, `0.0` default) |
+| `AF_MODE` | *(unset)* | Autofocus mode (`manual`, `auto`, `continuous`) |
+| `LENS_POSITION` | *(unset)* | Fixed focus distance in diopters (`1 / meters`, e.g. `0.35` ≈ 2.8m) when `AF_MODE=manual` |
+| `SHARPNESS` | *(unset)* | ISP sharpening float (e.g. `1.2`) |
+| `CONTRAST` | *(unset)* | ISP contrast float (default `1.0`) |
+| `BRIGHTNESS` | *(unset)* | ISP brightness float (`-1.0` to `1.0`) |
+| `SATURATION` | *(unset)* | ISP saturation float (default `1.0`) |
+
+### Tuning tips (IMX708 / Camera Module 3)
+
+- **Backlit doorways/windows:** `HDR=1` enables on-sensor staggered HDR with zero extra CPU overhead. Pair with `EXPOSURE_VALUE=0.5`–`0.7` for backlit interiors or `0.0`–`0.2` when looking outdoors.
+- **Dark / low-light rooms:** Keep `HDR=0` and `AE_EXPOSURE_MODE=normal` for maximum low-light sensitivity when there is no bright outdoor glare.
+- **Fixed cameras & glass reflections:** Prefer `AF_MODE=manual` with a calibrated `LENS_POSITION` (in diopters, `1/distance_m`) over `continuous` so autofocus never hunts in the dark or locks onto nearby glass decals.
 
 ## Deploy script
 

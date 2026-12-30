@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gstreamer1.0-libcamera \
     gstreamer1.0-x \
     libcamera-ipa \
+    v4l-utils \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -26,6 +27,17 @@ ENV MOUNT_POINT=/camera
 ENV BITRATE=2000000
 ENV ENCODER=v4l2h264enc
 ENV CAMERA_SOURCE=libcamerasrc
+ENV HDR=""
+ENV AE_EXPOSURE_MODE=""
+ENV AE_METERING_MODE=""
+ENV AE_CONSTRAINT_MODE=""
+ENV EXPOSURE_VALUE=""
+ENV AF_MODE=""
+ENV LENS_POSITION=""
+ENV SHARPNESS=""
+ENV CONTRAST=""
+ENV BRIGHTNESS=""
+ENV SATURATION=""
 
 EXPOSE 8554
 

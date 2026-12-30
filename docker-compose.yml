@@ -17,3 +17,10 @@ services:
       - BITRATE=2000000
       - ENCODER=v4l2h264enc
       - CAMERA_SOURCE=libcamerasrc
+      # Optional IMX708 hardware HDR & libcamerasrc ISP/AF controls:
+      # - HDR=1
+      # - AE_EXPOSURE_MODE=short
+      # - EXPOSURE_VALUE=0.6
+      # - AF_MODE=manual
+      # - LENS_POSITION=0.45
+      # - SHARPNESS=1.2
