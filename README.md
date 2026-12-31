@@ -69,6 +69,7 @@ All settings are controlled via environment variables. Edit `deploy.sh` or `dock
 | `CONTRAST` | *(unset)* | ISP contrast float (default `1.0`) |
 | `BRIGHTNESS` | *(unset)* | ISP brightness float (`-1.0` to `1.0`) |
 | `SATURATION` | *(unset)* | ISP saturation float (default `1.0`) |
+| `SCALER_CROP` | *(unset)* | Digital zoom / sensor crop rectangle `x,y,width,height` in native sensor pixels (e.g. `1104,0,2400,2025` on IMX708 `4608×2592`) |
 
 ### Tuning tips (IMX708 / Camera Module 3)
 

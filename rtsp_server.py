@@ -26,6 +26,7 @@ LIBCAMERA_PROPS = [
     ("CONTRAST", "contrast"),
     ("BRIGHTNESS", "brightness"),
     ("SATURATION", "saturation"),
+    ("SCALER_CROP", "scaler-crop"),
 ]
 
 
@@ -118,7 +119,13 @@ def build_pipeline(config):
         parts = [source]
         for prop, val in config["libcam_opts"].items():
             if f"{prop}=" not in source:
-                parts.append(f"{prop}={val}")
+                if prop == "scaler-crop":
+                    cleaned = val.strip().strip('"').strip("'").strip("<>").strip()
+                    nums = [n.strip() for n in cleaned.split(",") if n.strip()]
+                    if len(nums) == 4:
+                        parts.append(f'scaler-crop="<{", ".join(nums)}>"')
+                else:
+                    parts.append(f"{prop}={val}")
         src = " ".join(parts)
     elif source.startswith("/dev/"):
         src = f"v4l2src device={source}"

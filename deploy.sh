@@ -40,6 +40,7 @@ docker run -d \
   -e CONTRAST="${CONTRAST:-}" \
   -e BRIGHTNESS="${BRIGHTNESS:-}" \
   -e SATURATION="${SATURATION:-}" \
+  -e SCALER_CROP="${SCALER_CROP:-}" \
   "$IMAGE"
 
 echo "Waiting for startup..."
